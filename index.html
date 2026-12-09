@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JP | Personal Website</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fffaf5;
+      color: #4b3b35;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: #f2d6d0;
+      padding: 15px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+      color: #8b5148;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #4b3b35;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #a45d52;
+    }
+
+    .menu-button {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 25px;
+      cursor: pointer;
+      color: #4b3b35;
+    }
+
+    section {
+      padding: 70px 8%;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 30px;
+      color: #8b5148;
+    }
+
+    .accent {
+      color: #c17b70;
+    }
+
+    /* HOME */
+
+    #home {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      background-color: #fff1eb;
+    }
+
+    .home-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      width: 100%;
+    }
+
+    .home-text {
+      flex: 1;
+    }
+
+    .home-text h1 {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .home-text h1 span {
+      color: #c17b70;
+    }
+
+    .home-text p {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .profile-picture {
+      width: 280px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 8px solid #f2d6d0;
+    }
+
+    .button {
+      display: inline-block;
+      background-color: #b96f64;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 25px;
+      text-decoration: none;
+      margin-top: 10px;
+    }
+
+    .button:hover {
+      background-color: #8b5148;
+    }
+
+    /* ABOUT */
+
+    #about {
+      background-color: #fffaf5;
+    }
+
+    .about-content {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .about-content p {
+      font-size: 17px;
+    }
+
+    .about-picture {
+      width: 250px;
+      border-radius: 15px;
+      object-fit: cover;
+    }
+
+    /* CARDS */
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    .card {
+      background-color: white;
+      padding: 25px;
+      border-radius: 15px;
+      width: 300px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(90, 60, 50, 0.08);
+    }
+
+    .card h3 {
+      color: #8b5148;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 15px;
+    }
+
+    .card-icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    /* MEMORIES */
+
+    #memories {
+      background-color: #fff1eb;
+    }
+
+    /* ACHIEVEMENTS */
+
+    .achievement-box {
+      max-width: 750px;
+      margin: auto;
+      text-align: center;
+      background-color: #fff1eb;
+      padding: 30px;
+      border-radius: 15px;
+    }
+
+    /* SKILLS */
+
+    .skill {
+      margin-bottom: 20px;
+    }
+
+    .skill p {
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .skill-bar {
+      background-color: #f2d6d0;
+      height: 15px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .skill-level {
+      background-color: #b96f64;
+      height: 100%;
+      border-radius: 20px;
+    }
+
+    /* GOALS */
+
+    #goals {
+      background-color: #fff1eb;
+    }
+
+    /* GALLERY */
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .gallery-item {
+      background-color: white;
+      border-radius: 15px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(90, 60, 50, 0.08);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-item p {
+      padding: 15px;
+      font-weight: bold;
+      color: #8b5148;
+    }
+
+    /* CONTACT */
+
+    #contact {
+      background-color: #fff1eb;
+      text-align: center;
+    }
+
+    .contact-info {
+      margin-top: 20px;
+      font-size: 17px;
+    }
+
+    .contact-info p {
+      margin: 10px 0;
+    }
+
+    .contact-info a {
+      color: #a45d52;
+      text-decoration: none;
+    }
+
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background-color: #f2d6d0;
+      text-align: center;
+      padding: 20px;
+      color: #4b3b35;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 5%;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background-color: #f2d6d0;
+        padding: 20px;
+        text-align: center;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      .home-content {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+
+      .home-text h1 {
+        font-size: 35px;
+      }
+
+      .profile-picture {
+        width: 220px;
+        height: 220px;
+      }
+
+      .about-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .about-picture {
+        width: 200px;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-item img {
+        height: 180px;
+      }
+
+      section {
+        padding: 55px 5%;
+      }
+
+      h2 {
+        font-size: 27px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-item img {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <header>
+    <a href="#home" class="logo">jp.</a>
+
+    <button class="menu-button" onclick="toggleMenu()">☰</button>
+
+    <nav id="navigation">
+      <a href="#home" onclick="closeMenu()">Home</a>
+      <a href="#about" onclick="closeMenu()">About</a>
+      <a href="#hobbies" onclick="closeMenu()">Hobbies</a>
+      <a href="#memories" onclick="closeMenu()">Memories</a>
+      <a href="#achievements" onclick="closeMenu()">Achievements</a>
+      <a href="#skills" onclick="closeMenu()">Skills</a>
+      <a href="#goals" onclick="closeMenu()">Goals</a>
+      <a href="#gallery" onclick="closeMenu()">Gallery</a>
+      <a href="#contact" onclick="closeMenu()">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HOME -->
+
+  <section id="home">
+    <div class="container home-content">
+
+      <div class="home-text">
+        <h1>Hello, I'm <span>JP</span></h1>
+
+        <p>
+          Welcome to my personal website! This is a little space
+  where I share my interests, memories, achievements,
+  and goals in life. Through this website, you will get
+  to know more about me, the things I enjoy doing, and
+  the experiences that have helped shape who I am today.
+  I also want to share some of the important moments
+  in my life, the things I have accomplished, and the
+  dreams I hope to achieve in the future. I hope you
+  enjoy exploring my website and learning more about me.
+        </p>
+
+        <a href="#about" class="button">Get to Know Me</a>
+      </div>
+
+      <img src="mantis_pfp.jpg" alt="JP's profile picture"
+           class="profile-picture">
+
+    </div>
+  </section>
+
+  <!-- ABOUT ME -->
+
+  <section id="about">
+    <div class="container">
+
+      <h2>About <span class="accent">Me</span></h2>
+
+      <div class="about-content">
+
+        <img src="mantis_pfp1.jpg" alt="A picture of JP"
+             class="about-picture">
+
+        <p>
+          Hi! My name is John Paul Mantis, but you can call me JP.
+          I am a first year BSIT student of Dalubhasaan ng Lungsod ng Lucena(DLL)  who enjoys learning new things and
+          spending time doing the things I love.
+
+          I consider myself a simple person who values personal
+  growth, friendship, and family. I always try to learn
+  from my experiences and become a better person.
+  During my free time, I enjoy playing basketball
+  and online games. These hobbies help me relax,
+  have fun, and spend quality time with my friends.
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOBBIES -->
+
+  <section id="hobbies">
+    <div class="container">
+
+      <h2>My Hobbies & <span class="accent">Interests</span></h2>
+
+      <div class="cards">
+
+        <div class="card">
+          <div class="card-icon">🏀</div>
+          <h3>Playing Basketball</h3>
+          <p>
+            Playing basketball is one of my favorite hobbies.
+            I enjoy playing with my friends because it allows
+            me to stay active, have fun, and improve my skills.
+            Basketball also teaches me the importance of
+            teamwork, patience, and discipline. Whenever I
+            have free time, I like to play and enjoy the game.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎮</div>
+          <h3>Online Games</h3>
+          <p>
+            I also enjoy playing online games during my free
+            time. Gaming is one of the ways I relax after
+            studying or doing other responsibilities. I like
+            playing with my friends because it makes the
+            experience more enjoyable and exciting. It also
+            helps me improve my focus, strategy, and
+            decision-making while having fun.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMORIES -->
+
+  <section id="memories">
+    <div class="container">
+
+      <h2>My Favorite <span class="accent">Memories</span></h2>
+
+      <div class="cards">
+
+        <div class="card">
+          <div class="card-icon">🏀</div>
+          <h3>Playing Basketball with Friends</h3>
+          <p>
+            One of my favorite memories is playing basketball
+            with my friends. We enjoy playing together,
+            laughing, and having fun even when we lose.
+            These moments remind me that spending time
+            with friends is something worth remembering.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎮</div>
+          <h3>Gaming with Friends</h3>
+          <p>
+            Another favorite memory is playing online games
+            with my friends. We share funny moments,
+            help each other during games, and enjoy
+            our time together. Even when we are not
+            physically together, gaming allows us
+            to bond and create good memories.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">👨‍👩‍👦</div>
+          <h3>Spending Time with Family</h3>
+          <p>
+            One of the most meaningful memories I have
+            is spending time with my family. Simple moments
+            like talking, eating together, and sharing stories
+            make me happy. These memories remind me
+            how important my family is in my life.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+
+  <section id="achievements">
+    <div class="container">
+
+      <h2>My <span class="accent">Achievements</span></h2>
+
+      <div class="cards">
+
+        <div class="card">
+          <div class="card-icon">🎓</div>
+          <h3>Continuing My Education</h3>
+          <p>
+            One of my achievements is being able to continue
+            my education and reach another step in my life.
+            Being a student gives me the opportunity to learn
+            new things, improve my knowledge, and prepare
+            myself for my future career.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💪</div>
+          <h3>Learning from Challenges</h3>
+          <p>
+            I consider every challenge I overcome as an
+            achievement. There are times when things are
+            difficult, but I try my best to keep going and
+            learn from my experiences. These challenges
+            help me become more patient, responsible,
+            and determined.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🌟</div>
+          <h3>Becoming a Better Person</h3>
+          <p>
+            One of my personal achievements is making
+            progress toward becoming a better person.
+            I want to improve myself, reach my goals,
+            and become someone who can make my family
+            proud. I believe that small improvements
+            every day can lead to success in the future.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+
+  <section id="skills">
+    <div class="container">
+
+      <h2>My <span class="accent">Skills</span></h2>
+
+      <div class="cards">
+
+        <div class="card">
+
+          <div class="skill">
+            <p>Communication</p>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 70%;"></div>
+            </div>
+          </div>
+
+          <div class="skill">
+            <p>Teamwork</p>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 80%;"></div>
+            </div>
+          </div>
+
+          <div class="skill">
+            <p>Time Management</p>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 65%;"></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GOALS -->
+
+  <section id="goals">
+    <div class="container">
+
+      <h2>My Goals & <span class="accent">Dream Career</span></h2>
+
+      <div class="cards">
+
+        <div class="card">
+          <h3>Short-Term Goal</h3>
+          <p>
+  My short-term goal is to continue my studies, improve my
+  knowledge, and do my best in school. I want to learn new
+  things, develop my skills, and become more confident in
+  what I do. I also want to manage my time properly,
+  complete my school activities, and overcome the challenges
+  that I may face as a student. Most importantly, I want to
+  pass my subjects and successfully finish my first year
+  of college while preparing myself for better opportunities
+  in the future.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Long-Term Goal</h3>
+          <p>
+            My long-term goal is to become successful and financially
+  stable in life. I want to have a good job that will allow
+  me to support myself and help my family. I also hope to
+  gain more experience, improve my skills, and find better
+  opportunities that will help me grow as a person. I want
+  to achieve a comfortable life where I can enjoy the things
+  I love, travel to different places, and provide a better
+  future for myself and the people who are important to me.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Dream Career</h3>
+          <p>
+            My dream career is to become a teacher. I want to share
+  my knowledge and help other people learn and understand
+  new things. I believe that being a teacher is a meaningful
+  career because I can guide students and help them improve
+  their skills and confidence. I also want to become a
+  teacher who is patient, understanding, and supportive
+  of my students. In the future, I hope to inspire them
+  to work hard, believe in themselves, and achieve their
+  own dreams.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+
+  <section id="gallery">
+    <div class="container">
+
+      <h2>My Photo <span class="accent">Gallery</span></h2>
+
+      <div class="gallery">
+
+        <div class="gallery-item">
+          <img src="Anine.jpg" alt="My Girlfriend, Anine!">
+          <p>My Girlfriend, ANINE!</p>
+        </div>
+
+        <div class="gallery-item">
+          <img src="mcdo_family.jpg" alt="ME with My MCDO FAMILY">
+          <p>With My Mcdo Family </p>
+        </div>
+
+        <div class="gallery-item">
+          <img src="memory.jpg" alt="One of my favorite moment">
+          <p>One of My Favorite Moment</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+    <div class="container">
+
+      <h2>Contact <span class="accent">Me</span></h2>
+
+      <p>
+        Thank you for visiting my personal website!
+        Feel free to contact me through the details below.
+      </p>
+
+      <div class="contact-info">
+
+        <p>
+          📞 Phone:
+          <a href="tel:09639265738">09639265738</a>
+        </p>
+
+        <p>
+          ✉️ Email:
+          <a href="mailto:jpaulmoulic13@gmail.com">
+            jpaulmoulic13@gmail.com
+          </a>
+        </p>
+
+         <p>
+          ✉️ Facebook:
+          <a href="https://web.facebook.com/jpaulmoulic09?rdid=iq7Uj0o7DXxRItiv&share_url=https%3A%2F%2Fweb.facebook.com%2Fshare%2F1Du2w2qdvz%2F%3F_rdc%3D1%26_rdr#">
+            jpaulmoulic13@gmail.com
+          </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <p>Made with ♡ by JP</p>
+    <p>© 2026 John Paul Mantis. All rights reserved.</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("navigation").classList.toggle("active");
+    }
+
+    function closeMenu() {
+      document.getElementById("navigation").classList.remove("active");
+    }
+  </script>
+
+</body>
+</html>
